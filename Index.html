@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>To Do App</title>
+    <style>
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+        }
+
+        .container {
+            width: 400px;
+            border: 2px solid palevioletred;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        #add {
+            padding: 10px 20px;
+            border: none;
+            background-color: beige;
+            border-radius: 15px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>To Do List App</h1>
+
+    <input type="text" id="text" placeholder="Enter task...">
+    <button id="add">Add Task</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    let taskList = document.getElementById("taskList");
+    let textInput = document.getElementById("text");
+    let addBtn = document.getElementById("add");
+
+    function addTask() {
+        let text = textInput.value.trim();
+
+        if (text === "") {
+            alert("Please enter a task");
+            return;
+        }
+
+        // Create list item
+        let li = document.createElement("li");
+        li.className = "todo-item";
+
+        // Checkbox
+        let checkBox = document.createElement("input");
+        checkBox.type = "checkbox";
+
+        checkBox.addEventListener("change", function () {
+            if (this.checked) {
+                li.classList.add("completed");
+            } else {
+                li.classList.remove("completed");
+            }
+        });
+
+        // Task text
+        let span = document.createElement("span");
+        span.innerText = text;
+
+        // Delete button
+        let deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+        deleteBtn.style.marginLeft = "15px";
+        deleteBtn.style.backgroundColor = "orangered";
+        deleteBtn.style.border = "none";
+        deleteBtn.style.padding = "5px 10px";
+        deleteBtn.style.borderRadius = "5px";
+        deleteBtn.style.cursor = "pointer";
+
+        deleteBtn.addEventListener("click", function () {
+            taskList.removeChild(li);
+        });
+
+        // Append elements
+        li.appendChild(checkBox);
+        li.appendChild(span);
+        li.appendChild(deleteBtn);
+
+        taskList.appendChild(li);
+
+        // Clear input
+        textInput.value = "";
+    }
+
+    // Button click
+    addBtn.addEventListener("click", addTask);
+
+    // Enter key
+    textInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+            addTask();
+        }
+    });
+</script>
+
+</body>
+</html>
